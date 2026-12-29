@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>L'Olivereta</title>
+<meta name="description" content="Visita en 3D de una casa en proyecto: un paseo por dentro a la altura de los ojos, con el sol de cada hora y época del año.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="L'Olivereta"><meta property="og:description" content="Visita en 3D de una casa en proyecto: un paseo por dentro a la altura de los ojos, con el sol de cada hora y época del año."><meta property="og:type" content="website">
+<meta property="og:image" content="https://olivereta.avantstudio.es/compartir.jpg">
+<meta name="theme-color" content="#16150f">
+<link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fuente/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <mask id="ho"><rect width="40" height="40" fill="#fff"/><g fill="#000"><ellipse cx="11.4" cy="14.6" rx="1.35" ry="1.85" transform="rotate(18 11.4 14.6)"/><ellipse cx="18.3" cy="8.6" rx="1.35" ry="1.85" transform="rotate(-14 18.3 8.6)"/><ellipse cx="27.2" cy="11.6" rx="1.35" ry="1.85" transform="rotate(16 27.2 11.6)"/><ellipse cx="22.2" cy="16.6" rx="1.35" ry="1.85" transform="rotate(-20 22.2 16.6)"/></g></mask>
+  <symbol id="olivera" viewBox="0 0 40 40"><g fill="currentColor"><g mask="url(#ho)"><circle cx="10.6" cy="14.2" r="6.4"/><circle cx="17.4" cy="9.4" r="6.9"/><circle cx="26" cy="10.8" r="6.9"/><circle cx="31.6" cy="16.4" r="4.9"/><circle cx="21" cy="16" r="5.8"/><circle cx="6" cy="17.4" r="3.6"/></g><path d="M12.6 21.6c2.4 1 4.3 2 5.5 3.6.5-1.500.6-2.900.4-4.400l2.600.2c.1 1.500 0 2.700-.3 4 1.500-1.700 3.900-2.900 6.700-3.700l.7 1.900c-3.200 1.200-5.600 2.700-6.100 5.200-.4 2.400.5 5 3.300 8.400-1.700-.5-3-.6-4.300-.2-1.700.500-3.600.300-5.600.300-1.300 0-2.600.2-3.900.7 2.700-3.100 4.400-5.500 4.300-8-.1-2.700-1.900-4.500-4.300-6.100z"/></g></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.100"/><path d="M12 2.800v2.200M12 19v2.200M2.800 12H5M19 12h2.200M5.500 5.500 7 7M17 17l1.500 1.500M18.500 5.500 17 7M7 17l-1.500 1.500"/></g></symbol>
+  <symbol id="i-luz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.500V7M5 15.500a7 7 0 0 1 14 0zM9.800 18.300a2.300 2.300 0 0 0 4.400 0"/></g></symbol>
+  <symbol id="i-maq" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.700"/><path d="M12 11.200v5"/></g><circle cx="12" cy="7.900" r="1.100" fill="currentColor"/></symbol>
+  <symbol id="i-limpia" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8.500 3.800H5.300a1.500 1.500 0 0 0-1.500 1.500v3.200M15.500 3.800h3.200a1.500 1.500 0 0 1 1.500 1.500v3.200M8.500 20.200H5.300a1.500 1.500 0 0 1-1.500-1.500v-3.200M15.500 20.200h3.200a1.500 1.500 0 0 0 1.500-1.500v-3.200"/></symbol>
+  <symbol id="i-vuelve" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 8.500h3a1.500 1.500 0 0 0 1.500-1.500V4M20 8.500h-3A1.500 1.500 0 0 1 15.500 7V4M4 15.500h3A1.500 1.500 0 0 1 8.500 17v3M20 15.500h-3a1.500 1.500 0 0 0-1.500 1.500v3"/></symbol>
+</defs></svg>
+<div id="app" class="paseo">
+  <canvas id="c" tabindex="0" aria-label="Vista en 3D de la casa. Arrastra para mirar y usa las flechas para caminar."></canvas>
+  <div id="velo" aria-hidden="true"></div>
+  <div id="etq" aria-hidden="true"></div>
+
+  <header>
+    <h1><svg aria-hidden="true"><use href="#olivera"/></svg>L'Olivereta</h1>
+    <div id="estado" role="group" aria-label="Versión de la casa">
+      <button data-v="hoy" aria-pressed="false">Hoy</button><button data-v="orig" aria-pressed="false">Proyecto</button><button data-v="new" aria-pressed="true">Con cambios</button>
+    </div>
+  </header>
+  <canvas id="mini" width="360" height="400" aria-hidden="true"></canvas>
+
+  <section id="ficha" aria-live="polite"><time id="reloj">12:00</time><h2 id="f-t"></h2><p id="f-p"></p><p id="f-d"></p></section>
+
+  <div id="mandos">
+    <div id="sol" class="vid">
+      <div class="seg" id="epoca" role="group" aria-label="Época del año"><button data-e="dic" aria-pressed="true">Diciembre</button><button data-e="sep" aria-pressed="false">Septiembre</button><button data-e="jun" aria-pressed="false">Junio</button></div>
+      <label for="hora">Hora <output id="hora-o" for="hora">12:00</output></label>
+      <input type="range" id="hora" min="8" max="18" step=".05" value="12">
+      <p id="dato"></p>
+      <div id="extras">
+        <div class="fila"><span>Mallorquinas</span><div class="seg" id="mall" role="group" aria-label="Mallorquinas"><button data-m="1" aria-pressed="true">Abiertas</button><button data-m="0" aria-pressed="false">Cerradas</button></div></div>
+        <div class="fila"><span>Pérgola</span><div class="seg" id="perg" role="group" aria-label="Pérgola"><button data-p="1" aria-pressed="true">Con</button><button data-p="0" aria-pressed="false">Sin</button></div></div>
+      </div>
+    </div>
+    <div id="cortes" class="vid seg" role="group" aria-label="Plantas de la maqueta"><button data-c="2" aria-pressed="true">Completa</button><button data-c="1" aria-pressed="false">Planta primera</button><button data-c="0" aria-pressed="false">Planta baja</button></div>
+    <div id="barra-m" class="vid">
+      <button id="b-guia" aria-pressed="false"><i aria-hidden="true"></i><span id="b-guia-t">Llévame tú</span></button>
+      <button id="b-info" class="ic" aria-pressed="false" aria-controls="ficha" aria-label="Información de cada estancia" title="Información de cada estancia"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
+      <button id="b-sol" class="ic" aria-expanded="false" aria-controls="sol" aria-label="Sol, mallorquinas y pérgola" title="Sol, mallorquinas y pérgola"><svg aria-hidden="true"><use href="#i-sol"/></svg></button>
+      <button id="b-luz" class="ic" aria-pressed="false" aria-label="Luces" title="Luces"><svg aria-hidden="true"><use href="#i-luz"/></svg></button>
+      <button id="b-maq" class="ic" aria-pressed="false" aria-label="Ver la maqueta" title="Ver la maqueta"><svg aria-hidden="true"><use href="#i-maq"/></svg></button>
+      <button id="b-limpia" class="ic" aria-pressed="false" aria-label="Dejar solo la casa" title="Dejar solo la casa"><svg aria-hidden="true"><use href="#i-limpia"/></svg></button>
+    </div>
+  </div>
+  <nav id="paradas" aria-label="Paradas de la visita"></nav>
+
+  <div id="joy" class="vid" aria-hidden="true"><i></i></div>
+  <p id="pista" class="vid"></p>
+  <div id="carga"><svg aria-hidden="true"><use href="#olivera"/></svg><h2>L'Olivereta</h2><p id="carga-t">Preparando la casa</p><div><i id="barra"></i></div></div>
+</div>
+<noscript>Esta visita necesita JavaScript.</noscript>
+<script>
+// Si no arranca, que lo diga en vez de quedarse cargando
+(function () {
+  function di(t) { var c = document.getElementById('carga-t'); if (c) c.textContent = t; }
+  if (location.protocol === 'file:') di('Para verla hace falta un servidor web. En LEEME.md está cómo hacerlo.');
+  else addEventListener('error', function () { di('No se ha podido abrir la visita. Prueba con otro navegador o actualiza este.'); }, true);
+})();
+</script>
+<script type="module" src="visor.js"></script>
+</body>
+</html>

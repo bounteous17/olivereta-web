@@ -1,0 +1,24 @@
+# Ejemplo para Apache y alojamientos compartidos: copiarlo dentro de public/ con el nombre .htaccess
+
+# Contraseña. Muchos paneles la ponen solos ("proteger directorio").
+# A mano: crear el archivo con  htpasswd -c /ruta/fuera/de/la/web/.htpasswd casa  y quitar las almohadillas.
+#AuthType Basic
+#AuthName "Visita"
+#AuthUserFile /ruta/fuera/de/la/web/.htpasswd
+#Require valid-user
+
+AddType text/javascript .js
+AddType image/webp .webp
+AddType image/svg+xml .svg
+AddType font/woff2 .woff2
+AddType application/octet-stream .bin
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
+<IfModule mod_headers.c>
+  # El navegador guarda los archivos, pero pregunta si han cambiado antes de usarlos
+  Header set Cache-Control "no-cache"
+  Header set X-Robots-Tag "noindex"
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
